@@ -12,11 +12,7 @@ yes_no=("y", "yes", "n", "no")
 #Function to ask the user if they want to include a certain character type in the password
 def choosing_characters(char_type):
     while True:
-            try:
-                answer = str(input("Include " + char_type + "? (y/n) ")).lower().strip()
-            except ValueError:
-                print("Please enter yes or no! ")
-                continue
+            answer = str(input("Include " + char_type + "? (y/n) ")).lower().strip()
             if answer not in yes_no:
                 print("Please enter yes or no! ")
                 continue
@@ -26,34 +22,30 @@ def choosing_characters(char_type):
 def yes_checker(response): 
     return response.startswith('y')
 
-# def generator_password(letters: string, digits: string, symbols:string):
 
 
-#Ask the user for the input until they enter a whole
-# number greater than 0
+
+# Reject length shorter than MIN_LENGTH and greater than MAX_LENGTH
+# Give a warning for lengths shorter than recommended but accepts it
+# Re-ask for the password length, if input is a non number or rejected
 while True:
     try:
         length = int(input("What is the password length? "))
     except ValueError:
-        print("Please enter a number!")
+        print("Please enter a number!\n")
         #for readability in the console
         time.sleep(1)
         continue
-    if length < 0:
-        print("Please enter a number greater than 0.")
-        time.sleep(1)
-        continue
     if length < MIN_LENGTH:
-        print(f"For safety reason, it will not accept a password shorter than a {MIN_LENGTH}.\n"
+        print(f"For safety reason, it will not accept a password shorter than {MIN_LENGTH}.\n"
               f"Password must be at least {MIN_LENGTH} characters long.\n")
         continue
-    if length > MIN_LENGTH and length < RECOMMEND_LENGTH - 1:
-        print(f"WARNING: {length} is allowed, but {RECOMMEND_LENGTH} or more characters is recommend for stronger password. "
-              f"Only use {length} if the site allows it")
-        break
     if length > MAX_LENGTH:
-        print(f"WARNING: {length} is to long, recommend {MAX_LENGTH} or less")
+        print(f"{length} is too long, recommended {MAX_LENGTH} or less\n")
         continue
+    if length < RECOMMEND_LENGTH:
+        print(f"WARNING: {length} is allowed, but {RECOMMEND_LENGTH} or more characters is recommend for stronger password.\n"
+              f"Only use {length} if the site requires.\n")
     break
 
 #Determine which characters are to be included in the password
