@@ -27,42 +27,36 @@ def length_checker(password_length):
         )
     
     if password_length > MAX_LENGTH:
-        return "too_long", f"{password_length} is to long, recommended {MAX_LENGTH} or less"
+        return "too_long", f"{password_length} is to long, must be {MAX_LENGTH} or less\n"
     
     if password_length < RECOMMEND_LENGTH:
         return "warning", (
-            f"{password_length} is allowed, but {RECOMMEND_LENGTH} or more characters is recommend for stronger password.\n"
-            f"Only use {password_length} if the site requires.\n"
+            f"{password_length} is allowed, but {RECOMMEND_LENGTH} or more characters is recommended for stronger password.\n"
+            f"Only use {password_length} if the site requires it.\n"
         )
 
-    if password_length > RECOMMEND_LENGTH:
-        return "fine"
-
-status, message = length_checker(20)
-status, message = length_checker(5)
-status, message = length_checker(100)
+    return "fine", "None"
 
 # Reject length shorter than MIN_LENGTH and greater than MAX_LENGTH
 # Give a warning for lengths shorter than recommended but accepts it
 # Re-ask for the password length, if input is a non number or rejected
 while True:
-    # try:
-    #     length = int(input("What is the password length? "))
-    # except ValueError:
-    #     print("Please enter a number!\n")
-    #     #for readability in the console
-    #     time.sleep(1)
-    #     continue
+    try:
+        length = int(input("What is the password length? "))
+    except ValueError:
+        print("Please enter a number!\n")
+        continue
+
+    status, message = length_checker(length)
 
     if status in ("too_short", "too_long"):
         print(message)
         continue
 
-    if status in ("warning", "fine"):
+    if status in ("warning"):
         print(message)
+        
     break
-
-
 
 #Determine which characters are to be included in the password
 while True:
