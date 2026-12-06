@@ -6,14 +6,11 @@ MIN_LENGTH = 8
 RECOMMEND_LENGTH = 15
 MAX_LENGTH = 64
 
-#Filter out all other words
-yes_no=("y", "yes", "n", "no")
-
 #Function to ask the user if they want to include a certain character type in the password
 def choosing_characters(char_type):
     while True:
             answer = str(input("Include " + char_type + "? (y/n) ")).lower().strip()
-            if answer not in yes_no:
+            if answer not in ('y', 'yes', 'n', 'no'):
                 print("Please enter yes or no! ")
                 continue
             break
@@ -22,31 +19,50 @@ def choosing_characters(char_type):
 def yes_checker(response): 
     return response.startswith('y')
 
+def length_checker(password_length):
+    if password_length < MIN_LENGTH:
+        return "too_short", (
+             f"For safety reasons, it will not accept a password shorter than {MIN_LENGTH}.\n" 
+             f"Password must be at least {MIN_LENGTH} characters long.\n"
+        )
+    
+    if password_length > MAX_LENGTH:
+        return "too_long", f"{password_length} is to long, recommended {MAX_LENGTH} or less"
+    
+    if password_length < RECOMMEND_LENGTH:
+        return "warning", (
+            f"{password_length} is allowed, but {RECOMMEND_LENGTH} or more characters is recommend for stronger password.\n"
+            f"Only use {password_length} if the site requires.\n"
+        )
 
+    if password_length > RECOMMEND_LENGTH:
+        return "fine"
 
+status, message = length_checker(20)
+status, message = length_checker(5)
+status, message = length_checker(100)
 
 # Reject length shorter than MIN_LENGTH and greater than MAX_LENGTH
 # Give a warning for lengths shorter than recommended but accepts it
 # Re-ask for the password length, if input is a non number or rejected
 while True:
-    try:
-        length = int(input("What is the password length? "))
-    except ValueError:
-        print("Please enter a number!\n")
-        #for readability in the console
-        time.sleep(1)
+    # try:
+    #     length = int(input("What is the password length? "))
+    # except ValueError:
+    #     print("Please enter a number!\n")
+    #     #for readability in the console
+    #     time.sleep(1)
+    #     continue
+
+    if status in ("too_short", "too_long"):
+        print(message)
         continue
-    if length < MIN_LENGTH:
-        print(f"For safety reason, it will not accept a password shorter than {MIN_LENGTH}.\n"
-              f"Password must be at least {MIN_LENGTH} characters long.\n")
-        continue
-    if length > MAX_LENGTH:
-        print(f"{length} is too long, recommended {MAX_LENGTH} or less\n")
-        continue
-    if length < RECOMMEND_LENGTH:
-        print(f"WARNING: {length} is allowed, but {RECOMMEND_LENGTH} or more characters is recommend for stronger password.\n"
-              f"Only use {length} if the site requires.\n")
+
+    if status in ("warning", "fine"):
+        print(message)
     break
+
+
 
 #Determine which characters are to be included in the password
 while True:
