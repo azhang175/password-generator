@@ -1,6 +1,6 @@
 import string
 import secrets
-import time
+import random
 
 MIN_LENGTH = 8
 RECOMMEND_LENGTH = 15
@@ -60,38 +60,56 @@ def main():
             
         break
 
+    # start an empty string
+    password = []
+
     # Determine which characters are to be included in the password
     while True:
         characters = ""
-        letters = choosing_characters("letters")
+        lowercase = choosing_characters("lowercase")
+        uppercase = choosing_characters("uppercase")
         digits = choosing_characters("digits")
         symbols = choosing_characters("symbols")
         
-        if yes_checker(letters):
-            characters += string.ascii_letters
+        if yes_checker(lowercase):
+            characters += string.ascii_lowercase
+            password.append(secrets.choice(string.ascii_lowercase))
+
+        if yes_checker(uppercase):
+            characters += string.ascii_uppercase
+            character.append(secrets.choice(string.ascii_uppercase))
 
         if yes_checker(digits):
             characters += string.digits
+            password.append(secrets.choice(string.digits))
 
         if yes_checker(symbols):
             characters += string.punctuation
+            password.append(secrets.choice(string.punctuation))
 
         if len(characters) == 0:
             print("Please select at least one character type! ")
             continue
         break
 
-    # start an empty string
-    password = ""
+    
 
-    # repeat until it reach to number
-    for _ in range(length):
+    # # repeat until it reach to number
+    for passwords in range(length - len(password)):
         #pick a random character
         #add character to string
-        password += secrets.choice(characters)
+        passwords ="".join(secrets.SystemRandom(characters))
 
     # print string
-    print(password)
+    print(passwords)
 
 if __name__ == "__main__":
     main()
+
+
+# if true pick a letter from a letter set with secrets.Systemrandom() set it a list
+# if true pick a digits from a digit set with secrets.Systemrandom() join it into the list
+# if ture pick a sysmbols from the puncations list join it to list
+# length - list to fill up the rest of the list
+# shuffle the list
+# print the password
