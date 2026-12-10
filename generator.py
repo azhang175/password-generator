@@ -1,11 +1,9 @@
 import string
 import secrets
-import random
 
 MIN_LENGTH = 8
 RECOMMEND_LENGTH = 15
 MAX_LENGTH = 64
-
 
 # Function to ask the user if they want to include a certain character type in the password
 def choosing_characters(char_type):
@@ -60,7 +58,6 @@ def main():
             print(message)
             
         break
-
 
     # Determine which characters are to be included in the password
     # Add required characters to the password
