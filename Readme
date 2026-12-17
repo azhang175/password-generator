@@ -1,0 +1,25 @@
+Title and one sentence. What is it? Example: "A command-line password generator written in Python."
+Features. A short bullet list of what it does, such as the length rules and the character type choices.
+How to run it. What's needed (Python 3) and the exact command to run it. Someone should be able to copy, paste and go.
+Example. A sample run copied from your terminal. Use a generated example password, never a real one.
+Design decisions. This is the section that makes it a security project instead of a homework script. A line or two each:
+why secrets and not random
+why 8 / 15 / 64 (NIST)
+why guaranteed characters get shuffled
+Roadmap. v3 (saving to a file) and v4 (encryption), marked as planned.
+# Password Generator 
+A command-line password generator written in python.
+
+## Features
+- Rejects length that are shorter than the min and longer than max
+- Gives a warning if it is shorter than recommeneded but still accept it
+- Allows the user to choose what character types to include in the password
+- Each choosen characters is garuateed to appear once
+- Uses secrets for cryptographically secure randomness
+
+## How to run it
+1. Get the Code: ```git clone``` https://github.com/azhang175/password-generator.git
+2. Go to the folder: ```cd password-generator```
+3. Run it:
+    - Mac/Linux: ```python3 generator.py```
+    - Windows:   ```python generator.py``` or (py generator.py)
